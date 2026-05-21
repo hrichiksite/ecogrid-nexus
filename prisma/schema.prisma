@@ -1,0 +1,243 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User model
+model User {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  name              String?
+  password          String?
+  avatar            String?
+  role              String    @default("user") // user, admin, moderator
+  communityId       String?
+  community         Community? @relation(fields: [communityId], references: [id])
+  
+  // User data
+  carbonFootprint   Float     @default(0)
+  waterUsage        Float     @default(0)
+  energyConsumption Float     @default(0)
+  wasteGenerated    Float     @default(0)
+  ecoCoins          Int       @default(0)
+  
+  // Relations
+  aiConversations   AIConversation[]
+  transactions      EcoCoinTransaction[]
+  achievements      Achievement[]
+  climateScores     ClimateScore[]
+  wasteAnalysis     WasteAnalysis[]
+  
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}
+
+// Community model
+model Community {
+  id                      String    @id @default(cuid())
+  name                    String
+  description             String?
+  location                String
+  latitude                Float?
+  longitude               Float?
+  imageUrl                String?
+  
+  // Metrics
+  memberCount             Int       @default(0)
+  sustainabilityScore     Float     @default(0)
+  carbonOffsetTotal       Float     @default(0)
+  treesPlanted            Int       @default(0)
+  wasteDiverted           Float     @default(0)
+  
+  // Members
+  members                 User[]
+  
+  // Relations
+  metrics                 SustainabilityMetric[]
+  challenges              Challenge[]
+  posts                   CommunityPost[]
+  
+  isActive                Boolean   @default(true)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+}
+
+// Sustainability Metrics
+model SustainabilityMetric {
+  id                String    @id @default(cuid())
+  communityId       String
+  community         Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  
+  metricType        String    // carbon, water, energy, waste, air_quality
+  value             Float
+  unit              String    // kg, liters, kWh, etc
+  
+  createdAt         DateTime  @default(now())
+  
+  @@index([communityId, metricType])
+}
+
+// AI Conversations
+model AIConversation {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  model             String    // mistral, llama2, phi3, gemma
+  messages          Json[]    // Array of {role, content} objects
+  summary           String?
+  
+  usageTokens       Int       @default(0)
+  usageTimeSec      Float     @default(0)
+  
+  isArchived        Boolean   @default(false)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  @@index([userId])
+}
+
+// EcoCoin Transactions
+model EcoCoinTransaction {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  amount            Int
+  transactionType   String    // earned, spent, transferred
+  description       String
+  relatedAction     String?   // recycling, transport, water_saved, etc
+  
+  balanceBefore     Int
+  balanceAfter      Int
+  
+  createdAt         DateTime  @default(now())
+  
+  @@index([userId, createdAt])
+}
+
+// Achievements & Badges
+model Achievement {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  badgeType         String    // carbon_neutral, water_guardian, energy_master, etc
+  title             String
+  description       String
+  icon              String    // emoji or icon name
+  
+  unlockedAt        DateTime  @default(now())
+  
+  @@unique([userId, badgeType])
+}
+
+// Climate Score
+model ClimateScore {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  sustainabilityScore Float
+  resilienceScore     Float
+  renewableScore      Float
+  waterEfficiency     Float
+  wasteManagement     Float
+  
+  predictedScore2035  Float?
+  
+  createdAt         DateTime  @default(now())
+  
+  @@unique([userId, createdAt])
+}
+
+// Waste Analysis Results
+model WasteAnalysis {
+  id                String    @id @default(cuid())
+  userId            String
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  imageUrl          String
+  category          String    // recyclable, compostable, hazardous, eWaste
+  confidence        Float
+  disposalInstructions String
+  environmentalImpact String
+  co2Prevented      Float
+  
+  createdAt         DateTime  @default(now())
+  
+  @@index([userId, createdAt])
+}
+
+// Disaster Alerts
+model DisasterAlert {
+  id                String    @id @default(cuid())
+  
+  alertType         String    // flood, heatwave, pollution, wildfire
+  severity          String    // low, medium, high, critical
+  riskLevel         Float     // 0-100
+  
+  location          String
+  latitude          Float
+  longitude         Float
+  
+  arrivalTimeHours  Int
+  recommendations   String[]
+  
+  isActive          Boolean   @default(true)
+  resolvedAt        DateTime?
+  
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  @@index([alertType, latitude, longitude])
+}
+
+// Community Challenges
+model Challenge {
+  id                String    @id @default(cuid())
+  communityId       String
+  community         Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  
+  title             String
+  description       String
+  goalType          String    // carbon, water, waste, energy
+  targetValue       Float
+  reward            Int       // EcoCoins
+  
+  startDate         DateTime
+  endDate           DateTime
+  participantCount  Int       @default(0)
+  progressValue     Float     @default(0)
+  
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+}
+
+// Community Posts
+model CommunityPost {
+  id                String    @id @default(cuid())
+  communityId       String
+  community         Community @relation(fields: [communityId], references: [id], onDelete: Cascade)
+  
+  author            String
+  title             String
+  content           String
+  imageUrl          String?
+  
+  likes             Int       @default(0)
+  comments          Int       @default(0)
+  shares            Int       @default(0)
+  
+  tags              String[]
+  
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+}

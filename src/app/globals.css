@@ -1,0 +1,312 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Lexend", "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-heading: "Lexend", "Cabinet Grotesk", "Inter", Arial, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
+/* Neo-Brutalism Design Tokens & Utilities */
+:root {
+  --background: #fdfbf7; /* Warm cream background */
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #ffe500; /* Vibrant yellow standard */
+  --primary-foreground: #000000;
+  --secondary: #ff5e8c; /* Hot pink brand color */
+  --secondary-foreground: #ffffff;
+  --muted: #f3edd9; /* Warm sand/beige */
+  --muted-foreground: #475569; /* Soft grey text */
+  --accent: #06b6d4; /* Cyber cyan */
+  --accent-foreground: #000000;
+  --destructive: #ef4444;
+  --border: #000000;
+  --input: #ffffff;
+  --ring: #ffe500;
+  --chart-1: #06b6d4; /* Cyber cyan */
+  --chart-2: #ff5e8c; /* Hot pink */
+  --chart-3: #10b981; /* Emerald green */
+  --chart-4: #a78bfa; /* Electric purple */
+  --chart-5: #f97316; /* Sunset orange */
+}
+
+.dark {
+  --background: #121316; /* Dark slate background */
+  --foreground: #ffffff;
+  --card: #1c1d22;
+  --card-foreground: #ffffff;
+  --popover: #1c1d22;
+  --popover-foreground: #ffffff;
+  --primary: #ffe500;
+  --primary-foreground: #000000;
+  --secondary: #ff5e8c;
+  --secondary-foreground: #ffffff;
+  --muted: #27282f;
+  --muted-foreground: #a1a1aa;
+  --accent: #06b6d4;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --border: #ffffff;
+  --input: #1c1d22;
+  --ring: #ffe500;
+  --chart-1: #06b6d4;
+  --chart-2: #ff5e8c;
+  --chart-3: #10b981;
+  --chart-4: #a78bfa;
+  --chart-5: #f97316;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    min-height: 100vh;
+    font-family: "Lexend", "Outfit", "Inter", "Segoe UI", Arial, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    /* Retro very light dot grid pattern */
+    background-image: 
+      radial-gradient(rgba(0, 0, 0, 0.04) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+    background-size: 24px 24px, 12px 12px;
+    background-position: 0 0, 12px 12px;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  
+  .dark body {
+    background-image: 
+      radial-gradient(rgba(255, 255, 255, 0.03) 1.5px, transparent 1.5px),
+      radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  }
+  
+  html {
+    scroll-smooth: scroll-smooth;
+  }
+
+}
+
+/* Custom Neo-Brutalistic Components */
+@layer utilities {
+  .neo-border {
+    border: 3px solid #000000;
+  }
+  
+  .dark .neo-border {
+    border: 3px solid #ffffff;
+  }
+
+  .neo-card, .glass {
+    background-color: var(--card);
+    border: 3px solid #000000 !important;
+    box-shadow: 5px 5px 0px 0px #000000 !important;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 16px !important;
+  }
+  
+  .dark .neo-card, .dark .glass {
+    border: 3px solid #ffffff !important;
+    box-shadow: 5px 5px 0px 0px #ffffff !important;
+  }
+  
+  .neo-card-hover:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0px 0px #000000 !important;
+  }
+  
+  .dark .neo-card-hover:hover {
+    box-shadow: 7px 7px 0px 0px #ffffff !important;
+  }
+
+  .neo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.6rem 1.2rem;
+    border: 3px solid #000000;
+    box-shadow: 3px 3px 0px 0px #000000;
+    border-radius: 8px !important;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+  }
+  
+  .dark .neo-btn {
+    border: 3px solid #ffffff;
+    box-shadow: 3px 3px 0px 0px #ffffff;
+  }
+  
+  .neo-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+  
+  .dark .neo-btn:hover {
+    box-shadow: 4px 4px 0px 0px #ffffff;
+  }
+  
+  .neo-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px #000000;
+  }
+  
+  .dark .neo-btn:active {
+    box-shadow: 1px 1px 0px 0px #ffffff;
+  }
+
+  .neo-badge {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border: 2px solid #000000;
+    box-shadow: 2px 2px 0px 0px #000000;
+    border-radius: 6px !important;
+  }
+  
+  .dark .neo-badge {
+    border: 2px solid #ffffff;
+    box-shadow: 2px 2px 0px 0px #ffffff;
+  }
+
+  .neo-progress {
+    position: relative;
+    width: 100%;
+    height: 1rem;
+    overflow: hidden;
+    background-color: #f3f4f6;
+    border: 2px solid #000000;
+    border-radius: 9999px;
+  }
+  
+  .dark .neo-progress {
+    background-color: #27282f;
+    border: 2px solid #ffffff;
+  }
+
+  .neo-progress-fill {
+    height: 100%;
+    width: 100%;
+    flex: 1;
+    transition: all 0.4s ease;
+  }
+
+  .neo-input {
+    border: 3px solid #000000;
+    background-color: var(--card);
+    color: var(--foreground);
+    padding: 0.6rem 0.9rem;
+    font-weight: 600;
+    border-radius: 8px !important;
+    transition: all 0.2s;
+  }
+  
+  .dark .neo-input {
+    border: 3px solid #ffffff;
+  }
+  
+  .neo-input:focus {
+    outline: none;
+    box-shadow: 3px 3px 0px 0px var(--accent);
+  }
+}
+
+@layer components {
+  .page-shell {
+    @apply mx-auto w-full max-w-7xl px-4 pb-12 sm:px-6 lg:px-8;
+  }
+
+  .page-header {
+    @apply flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8;
+  }
+
+  .page-title {
+    @apply text-4xl font-extrabold tracking-tight text-black dark:text-white uppercase;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+  }
+
+  .page-subtitle {
+    @apply mt-2 max-w-2xl text-sm font-semibold text-slate-700 dark:text-slate-300 sm:text-base;
+  }
+}
+
+/* MapLibre Popup Neo-Brutalist styling */
+.maplibregl-popup-content {
+  background-color: var(--card) !important;
+  color: var(--card-foreground) !important;
+  border: 3px solid var(--border) !important;
+  box-shadow: 4px 4px 0px 0px var(--border) !important;
+  border-radius: 12px !important;
+  padding: 12px 16px 12px 12px !important;
+  font-family: var(--font-sans) !important;
+}
+
+.maplibregl-popup-anchor-top .maplibregl-popup-tip {
+  border-bottom-color: var(--border) !important;
+}
+.maplibregl-popup-anchor-bottom .maplibregl-popup-tip {
+  border-top-color: var(--border) !important;
+}
+.maplibregl-popup-anchor-left .maplibregl-popup-tip {
+  border-right-color: var(--border) !important;
+}
+.maplibregl-popup-anchor-right .maplibregl-popup-tip {
+  border-left-color: var(--border) !important;
+}
+.maplibregl-popup-close-button {
+  color: var(--card-foreground) !important;
+  font-size: 16px !important;
+  right: 4px !important;
+  top: 4px !important;
+  padding: 2px 6px !important;
+  font-weight: bold !important;
+}
+
