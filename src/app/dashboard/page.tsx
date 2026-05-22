@@ -655,7 +655,7 @@ export default function DashboardPage() {
             </span>
             <span className="flex items-center gap-1 text-[11px] font-black text-slate-500 uppercase">
               <Clock className="w-3.5 h-3.5" />
-              WB.CLIMATE.ADMIN@NIC.IN
+              {userEmail ? userEmail.toUpperCase() : "WB.CLIMATE.ADMIN@NIC.IN"}
             </span>
           </div>
           <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-black dark:text-white leading-none">

@@ -47,6 +47,10 @@ EcoGrid Nexus is a gamified, hyper-localized climate dashboard that turns passiv
 - A localized social feed stored entirely in browser-level state for offline-first resilience.
 - Global leaderboards and "Citizen Standing" badges to foster healthy competition and eco-awareness.
 
+### 7. 🛡️ Administrative Command Center
+- A centralized administrative dashboard tailored for regional authorities to monitor and manage real-time citizen hazard reports.
+- Verify pending incidents, oversee environmental policy targets, and broadcast critical telemetry directives directly to the public portal.
+
 ---
 
 ## 🛠️ Technical Architecture
